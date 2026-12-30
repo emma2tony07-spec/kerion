@@ -16,10 +16,12 @@ def create_app():
     from auth.routes import auth_bp
     from wallet.routes import wallet_bp
     from wallet.offline_routes import offline_bp
+    from site_routes import site_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(wallet_bp)
     app.register_blueprint(offline_bp)
+    app.register_blueprint(site_bp)
 
     # ── Health check ──────────────────────────────────────
     @app.route('/')
